@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record of Work App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading" class="screen active">
+    <div class="app-title">RECORD OF WORK</div>
+    <div class="loader-container">
+        <div class="loader-bar">
+            <div id="loaderFill" class="loader-fill"></div>
+        </div>
+        <div id="loaderPercent" class="loader-percent">0%</div>
+    </div>
+    <div class="welcome-text">Welcome. Please wait as loading continues.</div>
+</div>
+
+<!-- SUBJECT SELECTION SCREEN -->
+<div id="subjectScreen" class="screen">
+    <h2>Select Your Subject</h2>
+    <div class="subject-list">
+        <button onclick="selectSubject('Mathematics')">Mathematics</button>
+        <button onclick="selectSubject('English')">English</button>
+        <button onclick="selectSubject('Kiswahili')">Kiswahili</button>
+        <button onclick="selectSubject('Biology')">Biology</button>
+        <button onclick="selectSubject('Physics')">Physics</button>
+        <button onclick="selectSubject('Chemistry')">Chemistry</button>
+        <button onclick="selectSubject('Geography')">Geography</button>
+        <button onclick="selectSubject('Computer Studies')">Computer Studies</button>
+        <!-- Add more subjects if needed -->
+    </div>
+</div>
+
+<!-- HOME / ROLE SELECTION SCREEN -->
+<div id="home" class="screen">
+    <h2>Welcome to Record of Work App</h2>
+    <button onclick="goToRole('Teacher')">Teacher Login</button>
+    <button onclick="goToRole('HOS')">HOS Login</button>
+    <button onclick="goToRole('HOD')">HOD Login</button>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="login" class="screen">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <div class="password-container">
+        <input type="password" id="password" placeholder="Password">
+        <label class="show-pass-label">
+            <input type="checkbox" id="showPassword"> Show Password
+        </label>
+    </div>
+    <button onclick="login()">Login</button>
+    <button class="back" onclick="goTo('home')">Back</button>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="teacherDashboard" class="screen">
+    <h2>Teacher Dashboard</h2>
+    <div class="card">
+        <input type="text" id="teacherName" placeholder="Teacher Name">
+        <input type="text" id="classTaught" placeholder="Class Taught">
+        <div class="week-term-year">
+            <input type="number" id="weekNumber" placeholder="Week Number">
+            <input type="number" id="termNumber" placeholder="Term Number">
+            <input type="number" id="year" placeholder="Year">
+        </div>
+        <input type="text" id="lessonTaught" placeholder="Lesson Taught">
+        <input type="text" id="topic" placeholder="Topic">
+        <input type="text" id="subTopic" placeholder="Sub Topic">
+        <textarea id="workCovered" placeholder="Work Covered"></textarea>
+        <button onclick="submitToHOS()">Submit Work to HOS</button>
+        <button onclick="printTeacher()">Print</button>
+        <button class="back" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- HOS DASHBOARD -->
+<div id="hosDashboard" class="screen">
+    <h2>HOS Dashboard</h2>
+    <div id="teacherWorkDisplay" class="card"></div>
+    <textarea id="hosRemark" placeholder="Write remark here..."></textarea>
+    <button onclick="checkTeacherWork()">Check</button>
+    <button onclick="submitRemarkToHOD()">Submit Remark to HOD</button>
+    <button onclick="printHOS()">Print</button>
+    <canvas id="weeklyChart" class="chart-container"></canvas>
+    <button class="back" onclick="logout()">Logout</button>
+</div>
+
+<!-- HOD DASHBOARD -->
+<div id="hodDashboard" class="screen">
+    <h2>HOD Dashboard</h2>
+    <div id="hosWorkDisplay" class="card"></div>
+    <button onclick="checkHOS()">Check</button>
+    <button onclick="printHOD()">Print</button>
+    <canvas id="weeklyChartHOD" class="chart-container"></canvas>
+    <button class="back" onclick="logout()">Logout</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
